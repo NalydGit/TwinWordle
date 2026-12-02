@@ -1,0 +1,33 @@
+// Edit freely. Add or remove lines; keep the commas and quotes.
+window.MESSAGES = {
+  startupGreeting: "bubble",  // "bubble" or "splash" (the old screen with jokes and picture questions)
+  bubbleSeconds: 4,
+  greetings: {
+    morning:   ["Good morning! Five letters stand between you and coffee.", "Rise and guess."],
+    afternoon: ["Good afternoon! Time for a brain stretch.", "Lunch break? Perfect timing."],
+    evening:   ["Good evening! Let's wind down with some words.", "Evening puzzler, welcome back."],
+    night:     ["Still up? Just one more word.", "Late-night letters. Let's go."]
+  },
+  jokes: [
+    "Why did the word go to therapy? It had too many unresolved letters.",
+    "I told my vowels a joke. They said it was just A, E, I, O, 'U'.",
+    "What's a wordle player's favorite snack? Grape... no, GRAPE. Green, obviously."
+  ],
+  // Question prompts: each option shows a small JPEG (put files in /img) and a reply.
+  prompts: [
+    { q: "What's fueling today's puzzle?",
+      options: [
+        { img: "img/coffee.jpg", label: "Coffee", reply: "Strong choice. Guess boldly." },
+        { img: "img/tea.jpg",    label: "Tea",    reply: "Calm and collected. Nice." }
+      ] },
+    { q: "Pick a lucky companion.",
+      options: [
+        { img: "img/cat.jpg", label: "Cat", reply: "Cats always land on their feet. So will you." },
+        { img: "img/dog.jpg", label: "Dog", reply: "Loyal and eager. Let's fetch that word." }
+      ] }
+  ],
+  // {n} is replaced with the streak count.
+  streak: ["{n} wins in a row. Keep it going!", "A {n}-game streak. Impressive."],
+  win:  ["Nailed it!", "Brilliant.", "Look at you go."],
+  lose: ["So close. The next one's yours.", "Tough word. On to the next."]
+};
