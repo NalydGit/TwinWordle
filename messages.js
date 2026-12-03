@@ -2,8 +2,8 @@
 window.MESSAGES = {
   startupGreeting: "bubble",  // "bubble" or "splash" (the old screen with jokes and picture questions)
   bubbleSeconds: 4,
-  winImages: 12,   // how many JPEGs are in img/win (named 1.jpg, 2.jpg, ...)
-  lossImages: 12,  // how many JPEGs are in img/loss (named 1.jpg, 2.jpg, ...)
+  winImages: 17,   // how many JPEGs are in img/win (named 1.jpg, 2.jpg, ...)
+  lossImages: 17,  // how many JPEGs are in img/loss (named 1.jpg, 2.jpg, ...)
   quickWinMax: 3,          // quick-win bubble limit
   quickWinMode: "guesses", // "guesses": solved in this many guesses or fewer; "streak": current win streak is 1 to this number
   greetings: {
