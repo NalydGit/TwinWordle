@@ -85,6 +85,7 @@ const t=[pick(l).replace(/\{word\}/g,target.toUpperCase()).replace(/\{n\}/g,stre
 const cnt=(win?M.winImages:M.lossImages)||0;
 showBubble(t,cnt?`img/${win?'win':'loss'}/${1+Math.floor(Math.random()*cnt)}.jpg`:null)}
 const defs=new Map();(await lines('definitions.txt')).forEach(l=>{const i=l.indexOf(':');if(i>0)defs.set(l.slice(0,i).trim().toLowerCase(),l.slice(i+1).trim())});
+$('#info').textContent=`Build 7 · ${words.length} answers · ${valid.size} valid guesses · ${defs.size} definitions`;
 load(S.next||1);
 if(M.startupGreeting==='splash')splash();else bubble();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
