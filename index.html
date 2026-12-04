@@ -45,6 +45,8 @@ button{font:inherit;color:inherit;background:var(--tile);border:0;border-radius:
 #hintbar img{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#f4f4f2;flex:none}
 #ss2{font-size:12px;margin-top:4px}
 #ss2 b{font-size:22px}
+.k.dim{opacity:.25}
+.k.ok{outline:2px solid #f4f4f2;outline-offset:-3px}
 #bub::before{content:"";position:absolute;top:-12px;left:50%;margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom-color:#f4f4f2}
 #bub.on{opacity:1;animation:pop .45s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes pop{from{transform:translateX(-50%) scale(.6)}to{transform:translateX(-50%) scale(1)}}
@@ -56,7 +58,7 @@ button{font:inherit;color:inherit;background:var(--tile);border:0;border-radius:
 <div id="pq"><p id="pqt"></p><div class="opts" id="pqo"></div></div><p id="pr"></p><button id="go">Let's play</button></div></div>
 <div class="ov" id="menu"><div class="card col"><h2 style="margin:0">Menu</h2>
 <label>Go to puzzle # <input id="gn" type="number" min="1"></label><button id="gb">Go</button>
-<button id="nx">Next puzzle</button><button id="hm">Hard mode: off</button><button id="hint"><img src="img/win/10.jpg" alt=""><span>Imma need a pookie hint</span></button>
+<button id="nx">Next puzzle</button><button id="hm">Hard mode: off</button><button id="wc">Word Completer: off</button><button id="hint"><img src="img/win/10.jpg" alt=""><span>Imma need a pookie hint</span></button>
 <button id="ex">Copy backup</button><button id="im">Restore backup</button><p id="info" style="font-size:12px;opacity:.6;margin:0"></p><button class="cl">Close</button></div></div>
 <div class="ov" id="st"><div class="card"><h2 id="rt" style="margin:0 0 6px"></h2><div class="stats" id="ss"></div><div class="stats" id="ss2"></div><div id="ds"></div><p id="ans"></p><p id="hn" style="margin:6px 0"></p><button id="nx2">Next puzzle</button> <button class="cl">Close</button></div></div>
 <script src="messages.js"></script><script src="app.js"></script></body></html>

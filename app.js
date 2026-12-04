@@ -10,7 +10,7 @@ const words=[...new Set(clean(await get('words.txt')))].sort();
 const valid=new Set([...words,...clean(await get('guesses.txt'))]);
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const order=words.slice();{const r=rng(20240601);for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}
-let N,target,G,cur='',busy=false;
+let N,target,G,cur='',busy=false;let wcMsg='';
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',1600)};
 const score=(g,t)=>{const r=Array(5).fill('x'),c={};for(let i=0;i<5;i++)g[i]===t[i]?r[i]='g':c[t[i]]=(c[t[i]]||0)+1;
 for(let i=0;i<5;i++)if(r[i]==='x'&&c[g[i]]>0){r[i]='y';c[g[i]]--}return r};
@@ -28,7 +28,11 @@ const best={};G.rows.forEach(([w,s])=>[...w].forEach((ch,i)=>{const p=best[ch];i
 document.querySelectorAll('.k').forEach(k=>{const v=best[k.dataset.k];k.classList.remove('g','y','x');if(v)k.classList.add(v)});
 const hb=$('#hintbar'),hs=(G.hints||[]).slice().sort((x,y)=>x-y);
 if(hs.length&&!G.done){hb.classList.add('on');hb.querySelector('span').textContent='Pookie hint: '+hs.map(i=>`letter ${i+1} is ${target[i].toUpperCase()}`).join(' · ')}else hb.classList.remove('on');
-$('#hm').textContent='Hard mode: '+(S.hard?'on':'off')}
+$('#hm').textContent='Hard mode: '+(S.hard?'on':'off');
+$('#wc').textContent='Word Completer: '+(S.completer?'on':'off');
+let nxt=null;if(S.completer&&!G.done&&cur.length>=(M.completerMin||3)&&cur.length<5){nxt=new Set();for(const w of valid)if(w.startsWith(cur))nxt.add(w[cur.length])}
+document.querySelectorAll('.k').forEach(k=>{const L=/^[a-z]$/.test(k.dataset.k);k.classList.toggle('dim',!!nxt&&L&&!nxt.has(k.dataset.k));k.classList.toggle('ok',!!nxt&&L&&nxt.has(k.dataset.k))});
+if(nxt&&!nxt.size){if(wcMsg!==cur){wcMsg=cur;toast('No guesses start with '+cur.toUpperCase())}}else if(!nxt)wcMsg=''}
 function key(k){if(G.done||busy)return;
 if(k==='⌫')cur=cur.slice(0,-1);else if(k==='enter'){if(cur.length<5)return shake('Not enough letters');
 if(!valid.has(cur))return shake('Not in word list');
@@ -58,6 +62,7 @@ document.querySelectorAll('.cl').forEach(b=>b.onclick=()=>b.closest('.ov').class
 $('#bm').onclick=()=>{$('#gn').value=N;$('#menu').classList.add('on')};$('#bs').onclick=stats;
 const goto=n=>{document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'));load(n)};
 $('#gb').onclick=()=>goto(+$('#gn').value);$('#nx').onclick=$('#nx2').onclick=()=>goto(N+1);
+$('#wc').onclick=()=>{S.completer=!S.completer;save();render()};
 $('#hm').onclick=()=>{if(G.rows.length&&!G.done)return toast('Change hard mode before your first guess');S.hard=!S.hard;save();render()};
 $('#ex').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Backup copied. Paste it into Notes.')}catch(e){prompt('Copy this backup:',JSON.stringify(S))}};
 $('#im').onclick=()=>{const t=prompt('Paste backup:');if(!t)return;try{S=JSON.parse(t);save();goto(S.next||1);toast('Restored')}catch(e){toast('That backup is not valid')}};
@@ -101,7 +106,7 @@ const t=[pick(l).replace(/\{word\}/g,target.toUpperCase()).replace(/\{n\}/g,n),n
 const cnt=(win?M.winImages:M.lossImages)||0;
 showBubble(t,cnt?`img/${win?'win':'loss'}/${1+Math.floor(Math.random()*cnt)}.jpg`:null);return true}
 const defs=new Map();(await lines('definitions.txt')).forEach(l=>{const i=l.indexOf(':');if(i>0)defs.set(l.slice(0,i).trim().toLowerCase(),l.slice(i+1).trim())});
-$('#info').textContent=`Build 17 · ${words.length} answers · ${valid.size} valid guesses · ${defs.size} definitions`;
+$('#info').textContent=`Build 18 · ${words.length} answers · ${valid.size} valid guesses · ${defs.size} definitions`;
 load(S.next||1);
 if(M.startupGreeting==='splash')splash();else bubble();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
