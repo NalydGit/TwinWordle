@@ -3,6 +3,8 @@ window.MESSAGES = {
   startupGreeting: "bubble",  // "bubble" or "splash" (the old screen with jokes and picture questions)
   bubbleSeconds: 4,
   definitionCat: "img/win/8.jpg", // the picture of the cat "speaking" each definition
+  hintCat: "img/win/10.jpg",       // picture on the hint button and in hint bubbles
+  maxHints: 2,                     // hints allowed per puzzle
   definitionSeconds: 5,            // how long a definition stays up
   winImages: 17,   // how many JPEGs are in img/win (named 1.jpg, 2.jpg, ...)
   lossImages: 17,  // how many JPEGs are in img/loss (named 1.jpg, 2.jpg, ...)
