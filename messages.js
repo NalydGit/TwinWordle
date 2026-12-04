@@ -2,6 +2,12 @@
 window.MESSAGES = {
   startupGreeting: "bubble",  // "bubble" or "splash" (the old screen with jokes and picture questions)
   bubbleSeconds: 4,
+  definitionCat: "img/win/8.jpg", // the picture of the cat "speaking" each definition
+  definitionSeconds: 5,            // how long a definition stays up
+  winImages: 17,   // how many JPEGs are in img/win (named 1.jpg, 2.jpg, ...)
+  lossImages: 17,  // how many JPEGs are in img/loss (named 1.jpg, 2.jpg, ...)
+  quickWinMax: 3,          // quick-win bubble limit
+  quickWinMode: "guesses", // "guesses": solved in this many guesses or fewer; "streak": current win streak is 1 to this number
   greetings: {
     morning:   ["Good morning! Five letters stand between you and coffee.", "Rise and guess."],
     afternoon: ["Good afternoon! Time for a brain stretch.", "Lunch break? Perfect timing."],

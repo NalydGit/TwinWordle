@@ -1,0 +1,113 @@
+# Shown after a quick win (3 guesses or fewer), followed by Nickname 1 and Nickname 2. One line per message.
+# {n} becomes the number of guesses. Add your own punctuation at the end of each line.
+Whoa, solved in {n},
+{n} guesses? Incredible,
+Solved in just {n},
+Brilliant,
+Absolutely brilliant,
+Genius move,
+Pure genius,
+Big brain energy,
+Look at that big brain,
+Sharp as a tack,
+Quick as lightning,
+Lightning fast,
+Speedy,
+Fast fingers,
+Too easy for you,
+You make it look easy,
+Like it was nothing,
+Effortless,
+Smooth,
+Smooth operator,
+Slick,
+Slicker than butter,
+Nailed it,
+Nailed it in {n},
+Crushed it,
+You crushed it,
+Boom,
+Boom, {n} guesses,
+Bullseye,
+Right on target,
+Dead on,
+Spot on,
+Perfection,
+Flawless,
+Flawless victory,
+Chef's kiss,
+Mic drop,
+Take a bow,
+Bow down to
+Hats off to
+All hail
+Hail to
+Applause for
+Give it up for
+Let's hear it for
+Three cheers for
+Standing ovation for
+Ladies and gentlemen, behold
+Roll the confetti for
+Pop the confetti for
+Cue the fanfare for
+Cue the trumpets for
+Sound the trumpets for
+Ring the bells for
+Fire up the fireworks for
+Queue the parade for
+You're on fire,
+On fire,
+Hot streak,
+You're unstoppable,
+Unstoppable,
+You're a wizard,
+Wizardry,
+You must be psychic,
+Are you psychic,
+Did you peek, just kidding,
+Mind reader,
+Telepathy at work,
+Pure instinct,
+Instincts like a hawk,
+Eagle eyes,
+Eyes of a hawk,
+Gold star for you,
+Gold medal performance,
+Gold star,
+Five stars,
+Ten out of ten,
+A+ performance,
+A+,
+Top of the class,
+Teacher's pet,
+Honor roll material,
+Dictionary champion,
+Spelling bee royalty,
+Scrabble legend,
+Word wizard,
+Word nerd glory,
+Lexicon royalty,
+Vocabulary victory,
+Vocab king energy,
+Nobody does it better than
+Nobody does it like
+The one and only
+The legend,
+A legend in the making,
+Behold the champion,
+The champ is here,
+Champion of letters,
+Stand back, it's
+Make way for
+Clear the stage for
+Wow,
+Wowza,
+Impressive,
+Very impressive,
+Mighty impressive,
+Remarkable,
+Outstanding,
+Superb,
+Bravo,
+Encore,
