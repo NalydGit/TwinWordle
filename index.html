@@ -12,7 +12,7 @@ body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 8px env
 header{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid var(--tile)}
 h1{font:700 22px Georgia,serif;margin:0}
 button{font:inherit;color:inherit;background:var(--tile);border:0;border-radius:8px;padding:8px 14px}
-#board{flex:1;display:grid;grid-template-rows:repeat(6,1fr);gap:5px;padding:14px 0;max-height:420px;margin:auto;aspect-ratio:5/6;width:min(100%,350px)}
+#board{flex:1 1 0;min-height:0;display:grid;grid-template-rows:repeat(6,1fr);gap:5px;padding:14px 0;max-height:420px;margin:auto;aspect-ratio:5/6;max-width:350px;width:auto}
 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .t{border:2px solid var(--tile);display:grid;place-items:center;font:700 28px system-ui;text-transform:uppercase}
 .t.f{border-color:var(--line)}.t.g,.t.y,.t.x{border-color:transparent}
@@ -38,13 +38,16 @@ button{font:inherit;color:inherit;background:var(--tile);border:0;border-radius:
 #dbub.on{opacity:1;animation:pop .45s cubic-bezier(.3,1.6,.5,1) forwards}
 #hint{display:flex;align-items:center;justify-content:center;gap:12px}
 #hint img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#f4f4f2;flex:none}
+#hintbar{display:none;align-items:center;justify-content:center;gap:10px;margin:8px auto 0;padding:6px 12px;background:#1d1d1f;border-radius:12px;font:600 15px/1.2 system-ui,sans-serif;max-width:100%}
+#hintbar.on{display:flex}
+#hintbar img{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#f4f4f2;flex:none}
 #bub::before{content:"";position:absolute;top:-12px;left:50%;margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom-color:#f4f4f2}
 #bub.on{opacity:1;animation:pop .45s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes pop{from{transform:translateX(-50%) scale(.6)}to{transform:translateX(-50%) scale(1)}}
 @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.sh{animation:sh .3s}
 </style></head><body>
 <header><button id="bm">☰</button><h1>Wordle <span id="pn"></span></h1><button id="bs">Stats</button></header>
-<div id="board"></div><div id="kb"></div><div id="toast"></div><div id="bub"></div><div id="dbub"><img alt=""><div class="say"><b></b><span></span></div></div>
+<div id="hintbar"><img alt=""><span></span></div><div id="board"></div><div id="kb"></div><div id="toast"></div><div id="bub"></div><div id="dbub"><img alt=""><div class="say"><b></b><span></span></div></div>
 <div class="ov" id="splash"><div class="card"><p id="gr" style="font-size:20px"></p><p id="jk" style="opacity:.75"></p>
 <div id="pq"><p id="pqt"></p><div class="opts" id="pqo"></div></div><p id="pr"></p><button id="go">Let's play</button></div></div>
 <div class="ov" id="menu"><div class="card col"><h2 style="margin:0">Menu</h2>
