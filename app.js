@@ -31,7 +31,7 @@ function key(k){if(G.done||busy)return;
 if(k==='⌫')cur=cur.slice(0,-1);else if(k==='enter'){if(cur.length<5)return shake('Not enough letters');
 if(!valid.has(cur))return shake('Not in word list');
 const e=S.hard&&hardErr(cur);if(e)return shake(e);
-G.rows.push([cur,score(cur,target)]);const win=cur===target;cur='';
+G.rows.push([cur,score(cur,target)]);const win=cur===target;if(defs.has(cur))showDef(cur,defs.get(cur));cur='';
 if(win||G.rows.length===6)finish(win);save()}
 else if(cur.length<5&&/^[a-z]$/.test(k))cur+=k;render()}
 function shake(m){toast(m);const r=$('#board').children[G.rows.length];r.classList.add('sh');setTimeout(()=>r.classList.remove('sh'),300)}
@@ -67,9 +67,13 @@ b.onclick=()=>{$('#pr').textContent=op.reply;o.style.display='none'};o.appendChi
 $('#pr').textContent='';$('#pqo').style.display='';$('#splash').classList.add('on')}
 $('#go').onclick=()=>$('#splash').classList.remove('on');
 const lines=async f=>{try{return(await(await fetch(f)).text()).split('\n').map(x=>x.trim()).filter(x=>x&&x[0]!=='#')}catch(e){return[]}};
-function showBubble(t,img){const el=$('#bub');clearTimeout(el.h);el.classList.remove('on');void el.offsetWidth;el.textContent='';
+function showBubble(t,img){$('#dbub').classList.remove('on');const el=$('#bub');clearTimeout(el.h);el.classList.remove('on');void el.offsetWidth;el.textContent='';
 if(img){const i=new Image();i.src=img;i.alt='';i.onerror=()=>i.remove();el.appendChild(i)}
 const sp=document.createElement('span');sp.textContent=t;el.appendChild(sp);el.classList.add('on');el.h=setTimeout(()=>el.classList.remove('on'),(M.bubbleSeconds||4)*1000)}
+function showDef(w,d){const el=$('#dbub'),im=el.querySelector('img');$('#bub').classList.remove('on');clearTimeout(el.h);el.classList.remove('on');void el.offsetWidth;
+im.style.display='';im.onerror=()=>{im.style.display='none'};im.src=M.definitionCat||'img/win/8.jpg';
+el.querySelector('b').textContent=w.toUpperCase();el.querySelector('span').textContent=d;el.classList.add('on');
+el.h=setTimeout(()=>el.classList.remove('on'),(M.definitionSeconds||5)*1000)}
 const nicks=()=>Promise.all(['nicknames1.txt','nicknames2.txt'].map(lines));
 async function bubble(){const[a,[b,c]]=await Promise.all([lines('greetings.txt'),nicks()]);
 const t=[a,b,c].map(l=>l.length?pick(l):'').filter(Boolean).join(' ');if(t)showBubble(t)}
@@ -80,6 +84,7 @@ const[n1,n2]=await nicks();
 const t=[pick(l).replace(/\{word\}/g,target.toUpperCase()).replace(/\{n\}/g,streak?s:n),n1.length?pick(n1):'',n2.length?pick(n2):''].filter(Boolean).join(' ');
 const cnt=(win?M.winImages:M.lossImages)||0;
 showBubble(t,cnt?`img/${win?'win':'loss'}/${1+Math.floor(Math.random()*cnt)}.jpg`:null)}
+const defs=new Map();(await lines('definitions.txt')).forEach(l=>{const i=l.indexOf(':');if(i>0)defs.set(l.slice(0,i).trim().toLowerCase(),l.slice(i+1).trim())});
 load(S.next||1);
 if(M.startupGreeting==='splash')splash();else bubble();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
