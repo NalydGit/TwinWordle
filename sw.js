@@ -1,4 +1,4 @@
-const V='wordle-v6',F=['./','index.html','app.js','messages.js','words.txt','guesses.txt','greetings.txt','wrong.txt','quick.txt','nicknames1.txt','nicknames2.txt','manifest.json','icon-180.png','icon-192.png','icon-512.png','img/coffee.jpg','img/tea.jpg','img/cat.jpg','img/dog.jpg'];
+const V='wordle-v8',F=['./','index.html','app.js','messages.js','words.txt','guesses.txt','greetings.txt','definitions.txt','wrong.txt','quick.txt','win.txt','nicknames1.txt','nicknames2.txt','manifest.json','icon-180.png','icon-192.png','icon-512.png','img/coffee.jpg','img/tea.jpg','img/cat.jpg','img/dog.jpg'];
 // Win/loss pictures: saves img/win/1.jpg to 30.jpg and img/loss/1.jpg to 30.jpg. Missing numbers are skipped.
 for(let i=1;i<=30;i++){F.push(`img/win/${i}.jpg`,`img/loss/${i}.jpg`)}
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(F.map(f=>c.add(new Request(f,{cache:'reload'})).catch(()=>{})))));self.skipWaiting()});

@@ -88,15 +88,15 @@ el.h=setTimeout(()=>el.classList.remove('on'),(M.definitionSeconds||5)*1000)}
 const nicks=()=>Promise.all(['nicknames1.txt','nicknames2.txt'].map(lines));
 async function bubble(){const[a,[b,c]]=await Promise.all([lines('greetings.txt'),nicks()]);
 const t=[a,b,c].map(l=>l.length?pick(l):'').filter(Boolean).join(' ');if(t)showBubble(t)}
-async function gamePrompt(win){const max=M.quickWinMax||3,streak=M.quickWinMode==='streak',n=G.rows.length,s=S.stats.streak;let f=null;
-if(!win)f='wrong.txt';else if(streak?(s>=1&&s<=max):n<=max)f='quick.txt';
+async function gamePrompt(win){const max=M.quickWinMax||3,n=G.rows.length,s=S.stats.streak,sm=M.winStreakMax!=null?M.winStreakMax:2;let f=null;
+if(!win)f='wrong.txt';else if(n<=max)f='quick.txt';else if(s>=1&&s<=sm)f='win.txt';
 if(!f)return;const l=await lines(f);if(!l.length)return;
 const[n1,n2]=await nicks();
-const t=[pick(l).replace(/\{word\}/g,target.toUpperCase()).replace(/\{n\}/g,streak?s:n),n1.length?pick(n1):'',n2.length?pick(n2):''].filter(Boolean).join(' ');
+const t=[pick(l).replace(/\{word\}/g,target.toUpperCase()).replace(/\{n\}/g,n),n1.length?pick(n1):'',n2.length?pick(n2):''].filter(Boolean).join(' ');
 const cnt=(win?M.winImages:M.lossImages)||0;
 showBubble(t,cnt?`img/${win?'win':'loss'}/${1+Math.floor(Math.random()*cnt)}.jpg`:null)}
 const defs=new Map();(await lines('definitions.txt')).forEach(l=>{const i=l.indexOf(':');if(i>0)defs.set(l.slice(0,i).trim().toLowerCase(),l.slice(i+1).trim())});
-$('#info').textContent=`Build 8 · ${words.length} answers · ${valid.size} valid guesses · ${defs.size} definitions`;
+$('#info').textContent=`Build 9 · ${words.length} answers · ${valid.size} valid guesses · ${defs.size} definitions`;
 load(S.next||1);
 if(M.startupGreeting==='splash')splash();else bubble();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
