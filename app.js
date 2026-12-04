@@ -27,7 +27,7 @@ d.appendChild(t)}b.appendChild(d)}
 const best={};G.rows.forEach(([w,s])=>[...w].forEach((ch,i)=>{const p=best[ch];if(!p||(s[i]==='g')||(s[i]==='y'&&p==='x'))best[ch]=s[i]}));
 document.querySelectorAll('.k').forEach(k=>{const v=best[k.dataset.k];k.classList.remove('g','y','x');if(v)k.classList.add(v)});
 const hb=$('#hintbar'),hs=(G.hints||[]).slice().sort((x,y)=>x-y);
-if(hs.length&&!G.done){hb.classList.add('on');hb.querySelector('span').textContent='Hint: '+hs.map(i=>`letter ${i+1} is ${target[i].toUpperCase()}`).join(' · ')}else hb.classList.remove('on');
+if(hs.length&&!G.done){hb.classList.add('on');hb.querySelector('span').textContent='Pookie hint: '+hs.map(i=>`letter ${i+1} is ${target[i].toUpperCase()}`).join(' · ')}else hb.classList.remove('on');
 $('#hm').textContent='Hard mode: '+(S.hard?'on':'off')}
 function key(k){if(G.done||busy)return;
 if(k==='⌫')cur=cur.slice(0,-1);else if(k==='enter'){if(cur.length<5)return shake('Not enough letters');
@@ -66,12 +66,12 @@ $('#im').onclick=()=>{const t=prompt('Paste backup:');if(!t)return;try{S=JSON.pa
 $('#hint').onclick=()=>{$('#menu').classList.remove('on');
 if(G.done){showBubble('This puzzle is already finished!',hi);return}
 const max=M.maxHints!=null?M.maxHints:2;G.hints=G.hints||[];
-if(G.hints.length>=max){showBubble('No more hints. You’ve got this!',hi);return}
+if(G.hints.length>=max){showBubble('No more pookie hints. You’ve got this!',hi);return}
 const greens=new Set();G.rows.forEach(r=>r[1].forEach((c,i)=>{if(c==='g')greens.add(i)}));
 const open=[0,1,2,3,4].filter(i=>!greens.has(i)&&!G.hints.includes(i));
 if(!open.length){showBubble('You already have every letter I could reveal!',hi);return}
 const i=pick(open);G.hints.push(i);S.stats.hints=(S.stats.hints||0)+1;save();const left=max-G.hints.length;render();
-showBubble(`Hint: letter ${i+1} is ${target[i].toUpperCase()} (${left} left)`,hi)}}
+showBubble(`Pookie hint: letter ${i+1} is ${target[i].toUpperCase()} (${left} left)`,hi)}}
 // splash
 function splash(){const h=new Date().getHours(),part=h<5?'night':h<12?'morning':h<17?'afternoon':h<22?'evening':'night';
 let g=pick(M.greetings[part]);if(S.stats.streak>1)g+=' '+pick(M.streak).replace('{n}',S.stats.streak);
@@ -101,7 +101,7 @@ const t=[pick(l).replace(/\{word\}/g,target.toUpperCase()).replace(/\{n\}/g,n),n
 const cnt=(win?M.winImages:M.lossImages)||0;
 showBubble(t,cnt?`img/${win?'win':'loss'}/${1+Math.floor(Math.random()*cnt)}.jpg`:null);return true}
 const defs=new Map();(await lines('definitions.txt')).forEach(l=>{const i=l.indexOf(':');if(i>0)defs.set(l.slice(0,i).trim().toLowerCase(),l.slice(i+1).trim())});
-$('#info').textContent=`Build 16 · ${words.length} answers · ${valid.size} valid guesses · ${defs.size} definitions`;
+$('#info').textContent=`Build 17 · ${words.length} answers · ${valid.size} valid guesses · ${defs.size} definitions`;
 load(S.next||1);
 if(M.startupGreeting==='splash')splash();else bubble();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
