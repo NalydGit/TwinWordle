@@ -56,6 +56,17 @@ $('#gb').onclick=()=>goto(+$('#gn').value);$('#nx').onclick=$('#nx2').onclick=()
 $('#hm').onclick=()=>{if(G.rows.length&&!G.done)return toast('Change hard mode before your first guess');S.hard=!S.hard;save();render()};
 $('#ex').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Backup copied. Paste it into Notes.')}catch(e){prompt('Copy this backup:',JSON.stringify(S))}};
 $('#im').onclick=()=>{const t=prompt('Paste backup:');if(!t)return;try{S=JSON.parse(t);save();goto(S.next||1);toast('Restored')}catch(e){toast('That backup is not valid')}};
+// hint button
+{const hi=M.hintCat||'img/win/10.jpg',hb=$('#hint img');hb.src=hi;hb.onerror=()=>{hb.style.display='none'};
+$('#hint').onclick=()=>{$('#menu').classList.remove('on');
+if(G.done){showBubble('This puzzle is already finished!',hi);return}
+const max=M.maxHints!=null?M.maxHints:2;G.hints=G.hints||[];
+if(G.hints.length>=max){showBubble('No more hints. You’ve got this!',hi);return}
+const greens=new Set();G.rows.forEach(r=>r[1].forEach((c,i)=>{if(c==='g')greens.add(i)}));
+const open=[0,1,2,3,4].filter(i=>!greens.has(i)&&!G.hints.includes(i));
+if(!open.length){showBubble('You already have every letter I could reveal!',hi);return}
+const i=pick(open);G.hints.push(i);save();const left=max-G.hints.length;
+showBubble(`Hint: letter ${i+1} is ${target[i].toUpperCase()} (${left} left)`,hi)}}
 // splash
 function splash(){const h=new Date().getHours(),part=h<5?'night':h<12?'morning':h<17?'afternoon':h<22?'evening':'night';
 let g=pick(M.greetings[part]);if(S.stats.streak>1)g+=' '+pick(M.streak).replace('{n}',S.stats.streak);
@@ -85,7 +96,7 @@ const t=[pick(l).replace(/\{word\}/g,target.toUpperCase()).replace(/\{n\}/g,stre
 const cnt=(win?M.winImages:M.lossImages)||0;
 showBubble(t,cnt?`img/${win?'win':'loss'}/${1+Math.floor(Math.random()*cnt)}.jpg`:null)}
 const defs=new Map();(await lines('definitions.txt')).forEach(l=>{const i=l.indexOf(':');if(i>0)defs.set(l.slice(0,i).trim().toLowerCase(),l.slice(i+1).trim())});
-$('#info').textContent=`Build 7 · ${words.length} answers · ${valid.size} valid guesses · ${defs.size} definitions`;
+$('#info').textContent=`Build 8 · ${words.length} answers · ${valid.size} valid guesses · ${defs.size} definitions`;
 load(S.next||1);
 if(M.startupGreeting==='splash')splash();else bubble();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
