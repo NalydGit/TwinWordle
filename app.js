@@ -39,12 +39,15 @@ else if(cur.length<5&&/^[a-z]$/.test(k))cur+=k;render()}
 function shake(m){toast(m);const r=$('#board').children[G.rows.length];r.classList.add('sh');setTimeout(()=>r.classList.remove('sh'),300)}
 function finish(win,dly){G.done=true;G.win=win;const s=S.stats;s.played++;
 if(win){s.wins++;s.streak++;s.max=Math.max(s.max,s.streak);s.dist[G.rows.length-1]++}else s.streak=0;
+if(win&&!(G.hints||[]).length){s.cleanWins=(s.cleanWins||0)+1;s.cleanStreak=(s.cleanStreak||0)+1;s.cleanMax=Math.max(s.cleanMax||0,s.cleanStreak)}else s.cleanStreak=0;
 G.msg=pick(win?M.win:M.lose);if(win&&s.streak>1&&Math.random()<.5)G.msg=pick(M.streak).replace('{n}',s.streak);
 const pn=N;setTimeout(async()=>{if(N!==pn)return;const shown=await gamePrompt(win);setTimeout(()=>{if(N===pn)stats()},shown?(M.bubbleSeconds||4)*1000+300:0)},Math.max(700,dly||0))}
 function stats(){const s=S.stats,mx=Math.max(1,...s.dist);
 $('#rt').textContent=G.done?G.msg:'Statistics';
 $('#ss').innerHTML=[['Played',s.played],['Win %',s.played?Math.round(100*s.wins/s.played):0],['Streak',s.streak],['Best',s.max]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
 $('#ds').innerHTML=s.dist.map((n,i)=>`<div class="bar">${i+1}<i style="width:${Math.max(8,100*n/mx)}%">${n}</i></div>`).join('');
+$('#ss2').innerHTML=[['Hints used',s.hints||0],['No-hint wins',s.cleanWins||0],['No-hint streak',s.cleanStreak||0],['Best no-hint',s.cleanMax||0]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
+const hu=(G.hints||[]).length;$('#hn').textContent=G.done?(hu?`Hints used on this puzzle: ${hu}`:'No hints used on this puzzle!'):'';
 $('#ans').textContent=G.done&&!G.win?'The word was '+target.toUpperCase():'';$('#nx2').style.display=G.done?'':'none';$('#st').classList.add('on')}
 // keyboard
 ['qwertyuiop','asdfghjkl','⏎zxcvbnm⌫'].forEach(row=>{const d=document.createElement('div');d.className='kr';
@@ -67,7 +70,7 @@ if(G.hints.length>=max){showBubble('No more hints. You’ve got this!',hi);retur
 const greens=new Set();G.rows.forEach(r=>r[1].forEach((c,i)=>{if(c==='g')greens.add(i)}));
 const open=[0,1,2,3,4].filter(i=>!greens.has(i)&&!G.hints.includes(i));
 if(!open.length){showBubble('You already have every letter I could reveal!',hi);return}
-const i=pick(open);G.hints.push(i);save();const left=max-G.hints.length;render();
+const i=pick(open);G.hints.push(i);S.stats.hints=(S.stats.hints||0)+1;save();const left=max-G.hints.length;render();
 showBubble(`Hint: letter ${i+1} is ${target[i].toUpperCase()} (${left} left)`,hi)}}
 // splash
 function splash(){const h=new Date().getHours(),part=h<5?'night':h<12?'morning':h<17?'afternoon':h<22?'evening':'night';
@@ -98,7 +101,7 @@ const t=[pick(l).replace(/\{word\}/g,target.toUpperCase()).replace(/\{n\}/g,n),n
 const cnt=(win?M.winImages:M.lossImages)||0;
 showBubble(t,cnt?`img/${win?'win':'loss'}/${1+Math.floor(Math.random()*cnt)}.jpg`:null);return true}
 const defs=new Map();(await lines('definitions.txt')).forEach(l=>{const i=l.indexOf(':');if(i>0)defs.set(l.slice(0,i).trim().toLowerCase(),l.slice(i+1).trim())});
-$('#info').textContent=`Build 14 · ${words.length} answers · ${valid.size} valid guesses · ${defs.size} definitions`;
+$('#info').textContent=`Build 16 · ${words.length} answers · ${valid.size} valid guesses · ${defs.size} definitions`;
 load(S.next||1);
 if(M.startupGreeting==='splash')splash();else bubble();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
